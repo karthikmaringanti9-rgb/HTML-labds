@@ -1,0 +1,90 @@
+// ----------------------
+// SCSS VARIABLES
+// ----------------------
+$card-radius: 15px;
+$padding: 1rem;
+
+// ----------------------
+// SCSS MIXINS
+// ----------------------
+@mixin card-shadow {
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  transition: 0.3s;
+  &:hover {
+    transform: translateY(-5px);
+  }
+}
+
+// ----------------------
+// THEME COLORS (CSS custom properties)
+// ----------------------
+:root {
+  --bg-color: #ffffff;
+  --text-color: #222;
+  --card-bg: #f8f8f8;
+}
+
+[data-theme="dark"] {
+  --bg-color: #1d1d1d;
+  --text-color: #ffffff;
+  --card-bg: #2b2b2b;
+}
+
+[data-theme="light"] {
+  --bg-color: #ffffff;
+  --text-color: #222;
+  --card-bg: #f8f8f8;
+}
+
+// ----------------------
+// GLOBAL STYLES
+// ----------------------
+body {
+  background: var(--bg-color);
+  color: var(--text-color);
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  transition: 0.3s;
+}
+
+// ----------------------
+// PRODUCT LIST
+// ----------------------
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+// ----------------------
+// PRODUCT CARD
+// ----------------------
+.product-card {
+  background: var(--card-bg);
+  padding: $padding;
+  border-radius: $card-radius;
+  text-align: center;
+  @include card-shadow;
+
+  img {
+    width: 100%;
+    border-radius: $card-radius;
+  }
+
+  .price {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #008000;
+  }
+}
+
+.theme-toggle {
+  margin-bottom: 20px;
+  button {
+    padding: 10px 15px;
+    margin-right: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+}

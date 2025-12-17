@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Themed Layout (SCSS + Custom Properties)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>Themed Layout</h1>
+    <button id="themeToggle">Switch Theme</button>
+  </header>
+
+  <div class="main-container">
+    <div class="card">
+      <h2>Welcome</h2>
+      <p>This layout demonstrates theme switching using SCSS and CSS custom properties.</p>
+    </div>
+
+    <div class="card">
+      <h2>Reusable Components</h2>
+      <p>Cards, spacing, and typography all adapt automatically based on the active theme.</p>
+    </div>
+  </div>
+
+  <script>
+    const toggleBtn = document.getElementById("themeToggle");
+    let dark = false;
+
+    toggleBtn.addEventListener("click", () => {
+      dark = !dark;
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    });
+  </script>
+
+</body>
+</html>

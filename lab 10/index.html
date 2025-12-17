@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Task Management Dashboard</h1>
+
+        <div class="task-input">
+            <input type="text" id="taskText" placeholder="Enter new task">
+            <button id="addTask">Add Task</button>
+        </div>
+
+        <div class="filters">
+            <label>
+                <input type="checkbox" id="showCompleted">
+                Show Completed
+            </label>
+        </div>
+
+        <h2>Your Tasks</h2>
+        <ul id="taskList"></ul>
+
+        <h2>External Data (Fetched)</h2>
+        <button id="loadData">Load External Data</button>
+        <div id="apiResult"></div>
+
+        <p class="error" id="errorBox"></p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+

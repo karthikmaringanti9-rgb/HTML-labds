@@ -1,0 +1,115 @@
+/* General Body Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f6fa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background-color: #ffffff;
+    padding: 30px 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    max-width: 500px;
+    width: 100%;
+}
+
+/* Form Heading */
+.container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #2f3640;
+}
+
+/* Form Layout using CSS Grid */
+.registration-form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+/* Form Groups */
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Labels */
+label {
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #353b48;
+}
+
+/* Input & Select Styling */
+input[type="text"],
+input[type="email"],
+select {
+    padding: 10px 12px;
+    border: 1px solid #dcdde1;
+    border-radius: 5px;
+    font-size: 16px;
+    outline: none;
+    transition: border 0.3s, box-shadow 0.3s;
+}
+
+/* Focus Effect */
+input[type="text"]:focus,
+input[type="email"]:focus,
+select:focus {
+    border-color: #0097e6;
+    box-shadow: 0 0 5px rgba(0, 151, 230, 0.5);
+}
+
+/* Hover Effect */
+input[type="text"]:hover,
+input[type="email"]:hover,
+select:hover {
+    border-color: #718093;
+}
+
+/* Checkbox Preferences */
+.preferences p {
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.preferences label {
+    font-weight: normal;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Submit Button */
+button {
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    background-color: #0097e6;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+/* Button Hover */
+button:hover {
+    background-color: #40739e;
+}
+
+/* Button Focus */
+button:focus {
+    outline: 2px solid #4cd137;
+    outline-offset: 2px;
+}
+
+/* Pseudo-element Example: Input placeholder color */
+input::placeholder {
+    color: #aaa;
+    font-style: italic;
+}

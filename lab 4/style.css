@@ -1,0 +1,99 @@
+
+$font-main: "Poppins", sans-serif;
+$spacing-unit: 1rem;
+
+$light-colors: (
+  bg: #ffffff,
+  text: #222222,
+  card: #f4f4f4,
+  primary: #007bff
+);
+
+$dark-colors: (
+  bg: #1b1b1b,
+  text: #f5f5f5,
+  card: #2a2a2a,
+  primary: #4aa3ff
+);
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin card-style {
+  padding: $spacing-unit;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+
+@mixin set-theme($colors) {
+  --bg-color: map-get($colors, bg);
+  --text-color: map-get($colors, text);
+  --card-color: map-get($colors, card);
+  --primary-color: map-get($colors, primary);
+}
+
+
+:root {
+  @include set-theme($light-colors);
+}
+
+[data-theme="dark"] {
+  @include set-theme($dark-colors);
+}
+
+
+body {
+  font-family: $font-main;
+  margin: 0;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+
+header {
+  padding: $spacing-unit;
+  background: var(--primary-color);
+  color: white;
+
+  h1 {
+    margin: 0;
+  }
+
+  button {
+    margin-left: auto;
+    background: white;
+    color: var(--primary-color);
+    border: none;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    border-radius: 5px;
+
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+}
+
+
+.main-container {
+  padding: $spacing-unit;
+
+  .card {
+    @include card-style;
+    background: var(--card-color);
+    margin-bottom: $spacing-unit;
+
+    h2 {
+      margin-top: 0;
+    }
+
+    p {
+      line-height: 1.6;
+    }
+  }
+}
